@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>გილოცავ დაბადების დღეს, დე!</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background-color: #0e0e12;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(245, 197, 24, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(230, 57, 70, 0.14) 0%, transparent 45%);
+      color: #f4f4f6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(160deg, #1b1b24 0%, #14141b 100%);
+      border: 1px solid rgba(245, 197, 24, 0.4);
+      border-radius: 26px;
+      padding: 42px 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(245, 197, 24, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .bday-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(245, 197, 24, 0.18), rgba(230, 57, 70, 0.18));
+      border: 1px solid rgba(245, 197, 24, 0.45);
+      color: #f5c518;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+    }
+    .gold { color: #f5c518; }
+    h1 { font-size: 1.85rem; margin: 14px 0; }
+    p { color: #c8c8d4; line-height: 1.7; font-size: 1.05rem; margin-bottom: 24px; }
+    .hint {
+      font-size: 0.9rem;
+      color: #f5c518;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .btn {
+      background: linear-gradient(135deg, #f5c518, #e6b000);
+      color: #111;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 6px;
+      box-shadow: 0 8px 20px rgba(245, 197, 24, 0.25);
+      transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: none;
+    }
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .cat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 15px 5px;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat:hover { border-color: #f5c518; }
+    .cat.done {
+      border-color: #f5c518;
+      background: rgba(245, 197, 24, 0.16);
+    }
+    .hero-box {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      cursor: pointer;
+    }
+    .vinyl {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(#111 0, #111 4px, #1d1d26 5px, #111 6px);
+      border: 4px solid #353542;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      transition: transform 0.5s ease;
+    }
+    .hero-box:hover .vinyl { transform: rotate(25deg) scale(1.04); }
+    .vinyl-inner {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5c518, #e63946);
+      color: #111;
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .gift-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -6px;
+      font-size: 2.3rem;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+      animation: bounce 2s infinite ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+    .sparkles span {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f5c518;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: float 6s infinite ease-in-out;
+    }
+    .sparkles span:nth-child(1) { top: 15%; left: 12%; background: #f5c518; }
+    .sparkles span:nth-child(2) { top: 25%; right: 15%; background: #e63946; animation-delay: 1s; }
+    .sparkles span:nth-child(3) { bottom: 20%; left: 18%; background: #e63946; animation-delay: 2s; }
+    .sparkles span:nth-child(4) { bottom: 18%; right: 14%; background: #f5c518; animation-delay: 3s; }
+    .sparkles span:nth-child(5) { top: 50%; left: 8%; background: #f5c518; animation-delay: 1.5s; }
+    .sparkles span:nth-child(6) { top: 45%; right: 9%; background: #e63946; animation-delay: 2.5s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-18px) scale(1.4); opacity: 0.75; }
+    }
+    .mom-photo {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 3px solid #f5c518;
+      box-shadow: 0 10px 25px rgba(245, 197, 24, 0.25);
+      margin-bottom: 18px;
+    }
+    #step2, #step3, #nextBtn, #reply1, #reply2 { display: none; }
+    .reply { margin-top: 18px; color: #f5c518; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="sparkles">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <audio id="song" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+
+    <!-- ეტაპი 1 -->
+    <div id="step1">
+      <div class="bday-badge">🎂 HAPPY BIRTHDAY • SPECIAL EDITION</div>
+      <div class="hero-box" onclick="go2()">
+        <div class="vinyl">
+          <div class="vinyl-inner">QUEEN</div>
+        </div>
+        <div class="gift-badge">🎁</div>
+      </div>
+      <h1>სპეციალური რეისი, დე</h1>
+      <p>ზოგი რამ უცვლელია.<br>დააჭირე ღილაკს, რომ მუსიკა და საჩუქარი გაიხსნას.</p>
+      <button type="button" class="btn" onclick="go2()">🎁 ჩართვა და გახსნა</button>
+    </div>
+
+    <!-- ეტაპი 2 -->
+    <div id="step2">
+      <div class="gold">🎸 8 კატის შემოწმება</div>
+      <h1>ყველა ადგილზეა?</h1>
+      <p>დააჭირე რვავე კატას, რომ მთავარი ბარათი გაიხსნას:</p>
+      <div class="cats">
+        <div class="cat" onclick="hit(this)">🐱</div>
+        <div class="cat" onclick="hit(this)">😼</div>
+        <div class="cat" onclick="hit(this)">🐈‍⬛</div>
+        <div class="cat" onclick="hit(this)">😻</div>
+        <div class="cat" onclick="hit(this)">🐈</div>
+        <div class="cat" onclick="hit(this)">😸</div>
+        <div class="cat" onclick="hit(this)">😹</div>
+        <div class="cat" onclick="hit(this)">😽</div>
+      </div>
+      <button type="button" class="btn" id="nextBtn" onclick="go3()">მთავარი ბარათის გახსნა →</button>
+    </div>
+
+    <!-- ეტაპი 3 -->
+    <div id="step3">
+      <img src="mom.jpg" alt="დე" class="mom-photo" onerror="this.style.display='none'">
+      <div class="gold">👑 Don't Stop Me Now</div>
+      <h1>გილოცავ დაბადების დღეს, დე!</h1>
+      <p>
+        მოკლედ გეტყვი — იყავი სულ ასეთი ენერგიული, ჯანმრთელი და შეუჩერებელი. ძალიან მიყვარხარ!
+      </p>
+      <div class="hint">აირჩიე პასუხი (დააჭირე ორივე ვარიანტს 👇):</div>
+      <button type="button" class="btn" onclick="showR1()">მეც მიყვარხარ ❤️</button>
+      <button type="button" class="btn btn-dark" onclick="showR2()">კატებს უნდა ვაჭამო, არ მცალია 🐈</button>
+      <div class="reply" id="reply1">დაფიქსირებულია! 👑 გილოცავ კიდევ ერთხელ, დე!</div>
+      <div class="reply" id="reply2">პასუხი არ მიიღება — 8-ვე კატა უკვე დაპურებულია! დააჭირე პირველ ღილაკს 😉</div>
+    </div>
+
+  </div>
+
+  <script>
+    var count = 0;
+    function go2() {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'block';
+      var a = document.getElementById('song');
+      if (a) { a.play().catch(function(){}); }
+    }
+    function hit(el) {
+      if (!el.classList.contains('done')) {
+        el.classList.add('done');
+        count = count + 1;
+      }
+      if (count >= 8) {
+        document.getElementById('nextBtn').style.display = 'inline-block';
+      }
+    }
+    function go3() {
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = 'block';
+    }
+    function showR1() {
+      document.getElementById('reply2').style.display = 'none';
+      document.getElementById('reply1').style.display = 'block';
+    }
+    function showR2() {
+      document.getElementById('reply1').style.display = 'none';
+      document.getElementById('reply2').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
